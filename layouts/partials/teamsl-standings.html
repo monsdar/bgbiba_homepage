@@ -5,6 +5,7 @@
 
 {{- $leagueId := .league_id -}}
 {{- $apiBase := site.Params.slapi_url | default "https://slapi.up.railway.app" | strings.TrimRight "/" -}}
+{{- $teamslWebBase := site.Params.teamsl_web_url | default "https://www.basketball-bund.net" | strings.TrimRight "/" -}}
 {{- $token := os.Getenv "SLAPI_TOKEN" | default (os.Getenv "TEAMSL_API_TOKEN") -}}
 
 {{- $standings := slice -}}
@@ -48,18 +49,19 @@
   </div>
 
   {{- if and $isLive (gt (len $standings) 0) -}}
+    {{- $leagueTableUrl := printf "%s/static/#/liga/%d/tabelle" $teamslWebBase (int $leagueId) -}}
     <div class="table-responsive">
       <table class="standings-table">
         <thead>
           <tr>
-            <th class="col-pos">#</th>
-            <th class="col-team">Team</th>
-            <th class="col-stat text-center">Spiele</th>
-            <th class="col-stat text-center">S</th>
-            <th class="col-stat text-center">N</th>
-            <th class="col-stat text-center">Körbe</th>
-            <th class="col-stat text-center">Diff</th>
-            <th class="col-stat text-center font-bold">Punkte</th>
+            <th scope="col" class="col-pos">#</th>
+            <th scope="col" class="col-team">Team</th>
+            <th scope="col" class="col-stat text-center">Spiele</th>
+            <th scope="col" class="col-stat text-center">S</th>
+            <th scope="col" class="col-stat text-center">N</th>
+            <th scope="col" class="col-stat text-center">Körbe</th>
+            <th scope="col" class="col-stat text-center">Diff</th>
+            <th scope="col" class="col-stat text-center font-bold">Punkte</th>
           </tr>
         </thead>
         <tbody>
@@ -71,8 +73,12 @@
             <tr class="{{ if $isBiba }}highlight-biba{{ end }}">
               <td class="col-pos font-bold">{{ .position }}</td>
               <td class="col-team {{ if $isBiba }}team-biba{{ end }}">
-                {{ $teamName }}
-                {{ if $isBiba }}<span class="badge badge-small-biba">BG BiBA</span>{{ end }}
+                <a href="{{ $leagueTableUrl }}" target="_blank" rel="noopener noreferrer" class="standings-team-link">
+                  <span class="standings-team-name">{{ $teamName }}</span>
+                  {{- if $isBiba }}<span class="badge badge-small-biba">BG BiBA</span>{{ end -}}
+                  <span class="standings-external-icon" aria-hidden="true">↗</span>
+                  <span class="visually-hidden"> (TeamSL-Tabelle in neuem Tab öffnen)</span>
+                </a>
               </td>
               <td class="col-stat text-center">{{ $games }}</td>
               <td class="col-stat text-center stat-win">{{ .wins }}</td>

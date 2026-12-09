@@ -11,6 +11,7 @@
 {{- $filter := .filter | default "" -}}
 {{- $badgeTitle := .title | default "DBB Spielbetrieb" -}}
 {{- $apiBase := site.Params.slapi_url | default "https://slapi.up.railway.app" | strings.TrimRight "/" -}}
+{{- $teamslWebBase := site.Params.teamsl_web_url | default "https://www.basketball-bund.net" | strings.TrimRight "/" -}}
 {{- $token := os.Getenv "SLAPI_TOKEN" | default (os.Getenv "TEAMSL_API_TOKEN") -}}
 
 {{- $targetLeagues := slice -}}
@@ -359,19 +360,36 @@
           {{- $statusClass = "match-cancelled" -}}
         {{- end -}}
 
+        {{- $matchUrl := "" -}}
+        {{- with .match_id -}}
+          {{- $matchIdInt := int . -}}
+          {{- if gt $matchIdInt 0 -}}
+            {{- $matchUrl = printf "%s/static/#/spiel/%d" $teamslWebBase $matchIdInt -}}
+          {{- end -}}
+        {{- end -}}
+
+        {{- if $matchUrl -}}
+        <a href="{{ $matchUrl }}" target="_blank" rel="noopener noreferrer" class="match-card match-card-link {{ if $cardIsBiba }}match-biba{{ end }} {{ $statusClass }}">
+        {{- else -}}
         <div class="match-card {{ if $cardIsBiba }}match-biba{{ end }} {{ $statusClass }}">
+        {{- end -}}
           <div class="match-meta">
             <span class="match-datetime">
               <span class="match-date">{{ $dateStr }}</span>
               <span class="match-meta-sep" aria-hidden="true">&middot;</span>
               <span class="match-time">{{ $timeStr }} Uhr</span>
             </span>
-            {{- with .location -}}
-              <span class="match-venue" title="{{ . }}">📍 {{ . }}</span>
-            {{- end -}}
-            {{- if and .is_cancelled (not .is_finished) -}}
-              <span class="badge badge-cancelled">Abgesagt</span>
-            {{- end -}}
+            <span class="match-meta-end">
+              {{- with .location -}}
+                <span class="match-venue" title="{{ . }}">📍 {{ . }}</span>
+              {{- end -}}
+              {{- if and .is_cancelled (not .is_finished) -}}
+                <span class="badge badge-cancelled">Abgesagt</span>
+              {{- end -}}
+              {{- if $matchUrl -}}
+                <span class="match-external-hint" aria-hidden="true">Details ↗</span>
+              {{- end -}}
+            </span>
           </div>
 
           <div class="match-teams-stacked">
@@ -403,7 +421,14 @@
               {{- end -}}
             </div>
           </div>
+          {{- if $matchUrl -}}
+            <span class="visually-hidden"> (Spieldetails auf TeamSL in neuem Tab öffnen)</span>
+          {{- end -}}
+        {{- if $matchUrl -}}
+        </a>
+        {{- else -}}
         </div>
+        {{- end -}}
       {{- end -}}
 
       {{- if eq (len $filteredMatches) 0 -}}

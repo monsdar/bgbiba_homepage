@@ -1226,7 +1226,30 @@
     flex-direction: column;
     gap: 0.65rem;
     border-inline-start: 4px solid var(--border-color);
-    transition: background-color 0.15s ease;
+    transition: background-color 0.15s ease, border-inline-start-color 0.15s ease;
+  }
+
+  .match-card-link {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .match-card-link:hover {
+    color: inherit;
+    text-decoration: none;
+    background-color: var(--biba-bg-bright);
+  }
+
+  .match-card-link:active {
+    background-color: #e6e6e6;
+  }
+
+  .match-card-link:focus-visible {
+    outline: 3px solid var(--biba-blue);
+    outline-offset: -3px;
+    background-color: var(--biba-bg-bright);
   }
 
   .match-card:not(:last-child) {
@@ -1263,6 +1286,39 @@
     color: var(--color-text-muted);
     font-weight: 500;
     flex-wrap: wrap;
+  }
+
+  .match-meta-end {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-inline-start: auto;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .match-external-hint {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 0.15s ease, transform 0.15s ease;
+  }
+
+  .match-card-link:hover .match-external-hint,
+  .match-card-link:focus-visible .match-external-hint {
+    color: var(--biba-blue);
+    transform: translateX(2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .match-card-link:hover .match-external-hint,
+    .match-card-link:focus-visible .match-external-hint {
+      transform: none;
+    }
   }
 
   .match-datetime {
@@ -1417,13 +1473,91 @@
     color: var(--biba-black);
   }
 
+  .standings-table tbody tr {
+    transition: background-color 0.15s ease;
+  }
+
+  .standings-table tbody tr:hover {
+    background-color: var(--biba-bg-bright);
+  }
+
   .highlight-biba {
     background-color: var(--color-accent-soft);
+  }
+
+  .standings-table tbody tr.highlight-biba:hover {
+    background-color: rgba(226, 50, 42, 0.16);
   }
 
   .team-biba {
     font-weight: 800;
     color: var(--biba-black);
+  }
+
+  .standings-team-link {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    min-block-size: 28px;
+    padding-block: 0.15rem;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+  }
+
+  .standings-team-link .badge-small-biba {
+    margin-inline-start: 0.15rem;
+  }
+
+  .standings-external-icon {
+    font-size: 0.78em;
+    color: var(--color-text-muted);
+    line-height: 1;
+    transition: color 0.15s ease, transform 0.15s ease;
+  }
+
+  .standings-team-link:hover {
+    color: var(--biba-blue);
+    text-decoration: none;
+  }
+
+  .standings-team-link:hover .standings-team-name,
+  .standings-team-link:focus-visible .standings-team-name {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 2px;
+  }
+
+  .standings-team-link:hover .standings-external-icon,
+  .standings-team-link:focus-visible .standings-external-icon {
+    color: var(--biba-blue);
+    transform: translate(1px, -1px);
+  }
+
+  .standings-team-link:focus-visible {
+    outline: 3px solid var(--biba-blue);
+    outline-offset: 2px;
+    color: var(--biba-blue);
+  }
+
+  .standings-team-link:active {
+    opacity: 0.8;
+  }
+
+  @media (pointer: coarse) {
+    .standings-team-link {
+      min-block-size: 40px;
+      padding-block: 0.35rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .standings-team-link:hover .standings-external-icon,
+    .standings-team-link:focus-visible .standings-external-icon {
+      transform: none;
+    }
   }
 
   .stat-win {
