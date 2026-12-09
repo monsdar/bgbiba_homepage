@@ -3,7 +3,7 @@ title: "Daddeltruppe (Freizeit)"
 description: "Lockerer Freizeit-Basketball ohne Ligaspielbetrieb für alle, die einfach regelmäßig in der Halle zocken wollen."
 category: "Freizeit"
 icon: "👫"
-email: "freizeit@bgbiba.net"
+email: "daddeltruppe@bgbiba.net"
 weight: 130
 ---
 
@@ -19,5 +19,5 @@ Spielerinnen und Spieler, die **nicht am offiziellen Spielbetrieb teilnehmen wol
 ## Trainingszeiten & Infos
 
 {{< bookstack id="59" >}}
-* **Kontakt:** [freizeit@bgbiba.net](mailto:freizeit@bgbiba.net)
+* **Kontakt:** [daddeltruppe@bgbiba.net](mailto:daddeltruppe@bgbiba.net)
 {{< /bookstack >}}
