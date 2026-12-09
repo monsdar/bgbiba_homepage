@@ -354,7 +354,7 @@
     text-underline-offset: 3px;
   }
 
-  /* Header & Navigation (Surface #FFFFFF with bgbiba_full_small.png) */
+  /* Header & Navigation (Surface #FFFFFF with bgbiba_squared.jpeg) */
   .header {
     background: var(--biba-white);
     box-shadow: var(--shadow-sm);
@@ -383,9 +383,14 @@
   }
 
   /* Logo Rules:
-     - 1:1 Kreisform (aspect-ratio: 1 / 1)
+     - 1:1 Quadratisches Header-Logo (aspect-ratio: 1 / 1)
      - Digital mind. 48 x 48 Pixel
      - Mind. 10% Schutzzone (Clear Space >= 5px) */
+  .brand-logo-picture {
+    display: flex;
+    flex-shrink: 0;
+  }
+
   .brand-logo {
     width: 52px;
     height: 52px;
@@ -1510,14 +1515,23 @@
 
   /* Logo rules on #111111:
      - 1:1 Kreisform, >= 48x48px, >= 10% Schutzzone */
+  .footer-logo-picture {
+    display: block;
+    margin-bottom: 1.25rem;
+  }
+
   .footer-logo {
-    width: 56px;
-    height: 56px;
+    width: 104px;
+    height: 104px;
     min-width: 48px;
     min-height: 48px;
     aspect-ratio: 1 / 1;
     object-fit: contain;
-    margin-bottom: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .footer-logo-picture .footer-logo {
+    margin-bottom: 0;
   }
 
   .footer-socials {

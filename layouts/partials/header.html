@@ -16,7 +16,18 @@
 <header class="header">
   <div class="container">
     <a href="{{ "" | relURL }}" class="brand">
-      <img src="{{ strings.TrimPrefix "/" site.Params.logo | relURL }}" alt="{{ site.Title }} Logo" class="brand-logo" width="48" height="48">
+      {{- $headerLogoPath := strings.TrimPrefix "/" (site.Params.logo_header | default site.Params.logo) -}}
+      {{- $headerLogoRes := resources.Get $headerLogoPath -}}
+      {{- if $headerLogoRes -}}
+        {{- $headerLogoWebp := $headerLogoRes.Resize "128x128 webp q85" -}}
+        {{- $headerLogoFallback := $headerLogoRes.Resize "128x128 q90" -}}
+        <picture class="brand-logo-picture">
+          <source srcset="{{ $headerLogoWebp.RelPermalink }}" type="image/webp">
+          <img src="{{ $headerLogoFallback.RelPermalink }}" alt="{{ site.Title }} Logo" class="brand-logo" width="52" height="52">
+        </picture>
+      {{- else -}}
+        <img src="{{ $headerLogoPath | relURL }}" alt="{{ site.Title }} Logo" class="brand-logo" width="52" height="52">
+      {{- end -}}
       <div class="brand-text">
         <span class="brand-title">{{ site.Params.short_name }}</span>
         <span class="brand-subtitle">Basketball</span>
