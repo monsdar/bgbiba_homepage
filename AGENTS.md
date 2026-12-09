@@ -50,6 +50,9 @@ Willkommen in der Codebase der **BG BiBA Homepage**! Dieses Dokument enthält ve
 * Alle Menüeinträge, Buttons, Systemtexte, Metadaten und Inhalte sind auf **Deutsch (`de-DE`)** zu halten.
 * Datums- und Zeitformate nach deutscher Konvention (`TT.MM.JJJJ, HH:MM Uhr`).
 
+### 🔴 6. README für nicht technische Mitarbeiter
+* Auch nicht-technisch versierte Personen sollen die Seite pflegen können. Daher müssen alle Usecases die sich um den Content an sich kümmern (Teams verwalten, Partner verwalten, Ligen verwalten, ...) in der README.md beschrieben werden. In einer Form, dass jemand der sich nicht mit GitHub, Hugo oder JSON auskennt trotzdem die Seite pflegen kann.
+
 ---
 
 ## 3. Dateistruktur & Ablageorte

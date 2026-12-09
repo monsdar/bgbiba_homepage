@@ -15,7 +15,9 @@ Diese Anleitung ist speziell für **Vereinsmitglieder, Trainerinnen, Trainer und
 5. [Usecase 4: Neue Fotos für die Startseiten-Slideshow hinzufügen](#-4-neue-fotos-für-die-slideshow-hinzufügen)
 6. [Usecase 5: Neue Vereinslogos für Gegner (TeamSL) hinzufügen](#-5-neue-logos-für-teamsl-gegner-hinzufügen)
 7. [Usecase 6: Saisonwechsel – TeamSL Liga- und Team-IDs anpassen](#-6-saisonwechsel-teamsl-ids-anpassen)
-8. [Gut zu wissen: Automatische Updates, Sofort-Update & weitere Seiten](#-gut-zu-wissen-weitere-hilfreiche-tipps)
+8. [Usecase 7: Partner verwalten (Vereins- & Teampartner)](#-7-partner-verwalten-vereins--teampartner)
+9. [Usecase 8: Förderprojekte verwalten (Projektförderer)](#-8-förderprojekte-verwalten-projektförderer)
+10. [Gut zu wissen: Automatische Updates, Sofort-Update & weitere Seiten](#-gut-zu-wissen-weitere-hilfreiche-tipps)
 
 ---
 
@@ -271,6 +273,123 @@ Es gibt **zwei Orte**, die zum Saisonstart aktualisiert werden müssen:
 
 ---
 
+## 🤝 7. Partner verwalten (Vereins- & Teampartner)
+
+Alle **Vereinspartner** und **Teampartner** werden zentral an einem einzigen Ort gepflegt: in der Datei **`data/partners.toml`**. Die zugehörigen Logos liegen im Ordner **`assets/images/partners/`**.
+
+**Wo erscheinen die Partner automatisch?**
+* Ist `vereinspartner = true` gesetzt, erscheint der Partner automatisch im **Vereinspartner-Band auf der Startseite** sowie im Bereich **Vereinspartner** auf der Seite `/partner/`.
+* Ist `teampartner = true` gesetzt und sind Teams unter `teams = [...]` eingetragen, erscheint der Partner automatisch im Bereich **Teampartner** auf `/partner/` **und** direkt auf jeder zugeordneten **Teamseite** (z. B. als Trikotsponsor).
+
+### Neuen Partner hinzufügen
+
+#### Schritt 1: Logo hochladen
+1. Öffne auf GitHub den Ordner **`assets/images/partners`**.
+2. Klicke oben rechts auf **„Add file" → „Upload files"**.
+3. Lade das Logo des Partners hoch (`.jpg`, `.png` oder `.webp`, am besten im **Querformat** mit weißem oder transparentem Hintergrund).
+4. Nutze einen einfachen Dateinamen in **Kleinbuchstaben ohne Leerzeichen und Umlaute** (z. B. `musterfirma.jpg`).
+5. Speichere mit **„Commit changes"**. *(Die Webseite optimiert das Logo beim Bau automatisch für schnelle Ladezeiten.)*
+
+#### Schritt 2: Partner in `data/partners.toml` eintragen
+1. Öffne die Datei **`data/partners.toml`** und klicke oben rechts auf das **Stift-Symbol (✏️ „Edit this file")**.
+2. Füge unterhalb der bestehenden `[[partners]]`-Blöcke (vor der Überschrift `# Institutionen & Fördergeber`) folgenden Baustein ein und passe die Werte an:
+
+```toml
+[[partners]]
+  id = "musterfirma"
+  name = "Musterfirma GmbH"
+  short_name = "Musterfirma"
+  url = "https://www.musterfirma.de/"
+  logo = "images/partners/musterfirma.jpg"
+  tagline = "Kurzer Slogan oder Schwerpunkt (optional)"
+  description = "Kurze Beschreibung des Unternehmens (1–2 Sätze)."
+  vereinspartner = true
+  teampartner = true
+  support_note = "Vereinspartner & Trikot-Sponsor"
+  teams = ["herren", "mu18"]
+```
+
+3. Speichere oben rechts mit **„Commit changes..."**.
+
+### Bedeutung der Felder bei `[[partners]]`
+* **`id`**: Eindeutiges Kurz-Kürzel in Kleinbuchstaben ohne Leerzeichen (z. B. `"bmk"`, `"musterfirma"`).
+* **`name`**: Offizieller Firmenname (erscheint als Überschrift auf der Partner- und Teamseite).
+* **`short_name`**: Kurzer Anzeigename (z. B. für die kompakten Kacheln auf der Startseite).
+* **`url`**: Vollständige Website-Adresse inkl. `https://`.
+* **`logo`**: Pfad zum hochgeladenen Logo – beginnt immer mit `"images/partners/..."` (ohne `assets/` davor!).
+* **`tagline`**: Kurzer Slogan oder Untertitel (optional, darf auch leer `""` sein).
+* **`description`**: Kurze Vorstellung des Partners.
+* **`vereinspartner`**: `true` = erscheint auf der Startseite und unter *Vereinspartner* auf `/partner/`; `false` = kein Vereinspartner.
+* **`teampartner`**: `true` = erscheint unter *Teampartner* auf `/partner/` und auf den eingetragenen Teamseiten; `false` = kein Teampartner.
+* **`teams`**: Liste der unterstützten Teams in Anführungszeichen. **Welches Kürzel gehört zu welchem Team?** Immer exakt der Dateiname aus `content/teams/` ohne `.md`:
+  * Jugend & Minis: `"u10-mixed"`, `"wu12"`, `"mu12"`, `"wu14"`, `"mu14"`, `"wu16"`, `"mu16"`, `"wu18"`, `"mu18"`
+  * Senioren & Freizeit: `"damen"`, `"herren"`, `"mixed"`, `"daddeltruppe"`
+  * Unterstützt ein reiner Vereinspartner keine einzelnen Teams, lasse die Liste einfach leer: `teams = []`.
+
+### Partner ändern oder entfernen
+* **Teams oder Beschreibung ändern:** Öffne **`data/partners.toml`**, passe die gewünschten Zeilen an (z. B. ein Team bei `teams = [...]` ergänzen oder entfernen) und speichere mit **„Commit changes..."**.
+* **Partner beenden / entfernen:** Lösche den kompletten zugehörigen `[[partners]]`-Block aus **`data/partners.toml`**. Optional kannst du danach auch die alte Logo-Datei im Ordner `assets/images/partners/` löschen.
+
+> **Kein Logo griffbereit?** Falls ein Logo einmal fehlt oder der Dateiname nicht stimmt, bricht die Website nicht ab – stattdessen wird automatisch der Firmenname als Text-Platzhalter angezeigt.
+
+---
+
+## 🎯 8. Förderprojekte verwalten (Projektförderer)
+
+Die geförderten Vereinsprojekte (z. B. internationale Jugendbegegnungen, Engagement- oder Jugendprogramme) und ihre Fördergeber werden ebenfalls zentral in **`data/partners.toml`** gepflegt und erscheinen automatisch im Bereich **„Projektförderer"** auf der Seite `/partner/`.
+
+Die Datei ist dafür in zwei Abschnitte geteilt:
+1. **`[funders.<kuerzel>]`** – die Liste aller **Institutionen & Fördergeber** (Name, Link, Logo). So muss z. B. der *LandesSportBund* oder die *Stadt Achim* nur einmal angelegt werden und kann bei beliebig vielen Projekten wiederverwendet werden.
+2. **`[[projects]]`** – die einzelnen **geförderten Projekte**, die über das Kürzel auf ihre Fördergeber verweisen.
+
+### Neues Förderprojekt hinzufügen
+
+#### Schritt 1: Prüfen, ob alle Fördergeber bereits angelegt sind
+Öffne **`data/partners.toml`** und schaue unter `# Institutionen & Fördergeber für Vereinsprojekte` nach den vorhandenen Kürzeln. Bereits angelegt sind u. a.:
+* `lsb` (LandesSportBund Niedersachsen e.V.)
+* `vereinshelden` (Vereinshelden)
+* `sportjugend` (Sportjugend Niedersachsen)
+* `dbb` (Deutscher Basketball Bund)
+* `nbv` (Niedersächsischer Basketballverband)
+* `erasmus` (EU Erasmus+)
+* `lk_verden` (Landkreis Verden)
+* `stadt_achim` (Stadt Achim)
+* `achim_cesis` (Förderverein Städtepartnerschaft Achim–Cēsis e.V.)
+
+#### Schritt 2 (nur falls ein neuer Fördergeber dabei ist): Fördergeber anlegen
+1. Lade das Logo des neuen Fördergebers im Ordner **`assets/images/partners/`** hoch (Querformat, idealerweise ähnlich breit wie die bestehenden Banner, z. B. ca. `468×120 px`).
+2. Ergänze in **`data/partners.toml`** im Abschnitt `# Institutionen & Fördergeber für Vereinsprojekte` einen neuen Block mit einem kurzen, eindeutigen Kürzel (ohne Leerzeichen/Umlaute):
+
+```toml
+[funders.neuer_foerderer]
+  name = "Name der Förderinstitution"
+  url = "https://www.beispiel-foerderer.de/"
+  logo = "images/partners/neuer-foerderer.jpg"
+```
+
+#### Schritt 3: Projekt in `data/partners.toml` eintragen
+Füge im unteren Abschnitt `# Geförderte Vereinsprojekte` einen neuen `[[projects]]`-Block hinzu:
+
+```toml
+[[projects]]
+  title = "Jugendcamp in den Sommerferien"
+  category = "Jugendförderung"
+  description = "Mehrtägiges Basketball-Camp für Kinder und Jugendliche aus Achim, Oyten und Umgebung."
+  funders = ["lsb", "stadt_achim"]
+```
+
+Speichere anschließend mit **„Commit changes..."**.
+
+### Bedeutung der Felder bei `[[projects]]`
+* **`title`**: Titel des Projekts (Überschrift der Projektkarte).
+* **`category`**: Kleines Kategorie-Schildchen über dem Titel (z. B. `"Jugendaustausch"`, `"Jugendförderung"`, `"Vereinsentwicklung"`, `"Engagementförderung"`).
+* **`description`**: Kurze Beschreibung des Projekts.
+* **`funders`**: Liste der Fördergeber-Kürzel aus dem Abschnitt `[funders.*]` (z. B. `["lsb", "stadt_achim"]`). Die zugehörigen Logos und Links werden automatisch eingeblendet.
+
+> **Tipp zur Reihenfolge:** Projekte erscheinen auf der Partner-Seite genau in der Reihenfolge, in der sie in `data/partners.toml` stehen. Trage neue, aktuelle Projekte am besten **ganz oben** im Abschnitt `# Geförderte Vereinsprojekte` ein, damit sie sofort ins Auge fallen!
+
+---
+
 ## 🌟 Gut zu wissen: Weitere hilfreiche Tipps
 
 ### 1. Wann aktualisieren sich Wiki-Texte, Ergebnisse und Instagram-Posts?
@@ -283,9 +402,10 @@ Du möchtest nicht bis zur nächsten automatischen Aktualisierung warten? So sta
 3. Klicke rechts auf den grauen Button **„Run workflow"** und im kleinen Menü auf den grünen Button **„Run workflow"**.
 4. Nach ca. 1 Minute sind alle frischen Daten aus dem Wiki, von Instagram und aus TeamSL live auf der Homepage!
 
-### 3. Wo ändere ich Seiten wie „Mitglied werden", „Förderverein", „Kontakt" oder „Impressum"?
+### 3. Wo ändere ich Seiten wie „Mitglied werden", „Partner", „Förderverein", „Kontakt" oder „Impressum"?
 Alle allgemeinen Unterseiten liegen direkt im Ordner **`content/`**:
 * `content/mitglied-werden.md` → Seite „Mitglied werden"
+* `content/partner.md` → Titel & Beschreibung der Partner-Seite *(die eigentlichen Partner & Förderprojekte liegen in `data/partners.toml`, siehe Usecase 7 & 8)*
 * `content/foerderverein.md` → Seite „Förderverein" (bindet die Wiki-Seite mit der ID `204` ein)
 * `content/kontakt.md` → Allgemeine Kontaktseite
 * `content/impressum.md` → Impressum (z. B. bei Vorstands- oder Adressänderungen)

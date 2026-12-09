@@ -1,0 +1,35 @@
+{{- /* Vereinspartner-Band für die Startseite (zwischen News und Ergebnissen) */ -}}
+{{- $allPartners := site.Data.partners.partners | default slice -}}
+{{- $clubPartners := where $allPartners "vereinspartner" true -}}
+
+{{- if gt (len $clubPartners) 0 -}}
+<section class="section section-alt section-partners" aria-labelledby="vereinspartner-heading">
+  <div class="container">
+    <div class="section-header section-header-compact">
+      <div>
+        <h2 id="vereinspartner-heading" class="section-title">Unsere Vereinspartner</h2>
+        <p class="section-subtitle">
+          Herzlichen Dank an die Unternehmen, die den Basketball in Achim, Oyten &amp; Umzu möglich machen.
+        </p>
+      </div>
+      <a href="{{ "partner/" | relURL }}" class="btn btn-outline">Alle Partner &amp; Partner werden &rarr;</a>
+    </div>
+
+    <div class="partners-band-grid">
+      {{- range $clubPartners -}}
+        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="partner-tile-link" aria-label="{{ .name }} – Website in neuem Tab öffnen">
+          <article class="partner-tile">
+            <div class="partner-tile-media">
+              {{ partial "partner-logo.html" (dict "logo" .logo "name" .name "max_width" 440 "class" "partner-tile-img") }}
+            </div>
+            <div class="partner-tile-meta">
+              <span class="partner-tile-name">{{ .short_name | default .name }}</span>
+              <span class="partner-tile-ext" aria-hidden="true">↗</span>
+            </div>
+          </article>
+        </a>
+      {{- end -}}
+    </div>
+  </div>
+</section>
+{{- end -}}

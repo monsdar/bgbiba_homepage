@@ -1,0 +1,266 @@
+{{ define "main" }}
+{{- $allPartners := site.Data.partners.partners | default slice -}}
+{{- $clubPartners := where $allPartners "vereinspartner" true -}}
+{{- $teamPartners := where $allPartners "teampartner" true -}}
+{{- $funders := site.Data.partners.funders | default dict -}}
+{{- $projects := site.Data.partners.projects | default slice -}}
+{{- $contactEmail := site.Params.contact_email | default "info@bgbiba.net" -}}
+
+{{- /* Kurzlabels für verlinkte Jugendteams */ -}}
+{{- $teamLabels := dict
+  "u10-mixed" "U10 Mixed"
+  "wu12" "wU12"
+  "mu12" "mU12"
+  "wu14" "wU14"
+  "mu14" "mU14"
+  "wu16" "wU16"
+  "mu16" "mU16"
+  "wu18" "wU18"
+  "mu18" "mU18"
+  "damen" "Damen"
+  "herren" "Herren"
+  "mixed" "Mixed"
+  "daddeltruppe" "Daddeltruppe"
+-}}
+
+<div class="container section">
+  <article class="page-article">
+    <header class="page-header">
+      <div class="page-eyebrow">Sponsoring &amp; Förderung</div>
+      <h1 class="page-title">{{ .Title }}</h1>
+      <p class="page-description text-muted">
+        Herzlichen Dank an alle Vereins- und Teampartner sowie Projektförderer für die Unterstützung und Zusammenarbeit. Der persönliche Einsatz unserer ehrenamtlichen Helferinnen und Helfer würde ohne starke Partner nicht zum selben Ergebnis führen!
+      </p>
+
+      <nav class="partner-jump-nav" aria-label="Bereiche auf der Partnerseite">
+        <a href="#vereinspartner" class="partner-jump-link">Vereinspartner</a>
+        <a href="#teampartner" class="partner-jump-link">Teampartner</a>
+        <a href="#projektfoerderer" class="partner-jump-link">Projektförderer</a>
+        <a href="#partner-werden" class="partner-jump-link partner-jump-link-cta">Partner werden &darr;</a>
+      </nav>
+    </header>
+
+    <!-- 1. Vereinspartner -->
+    <section id="vereinspartner" class="partner-section" aria-labelledby="heading-vereinspartner">
+      <div class="partner-section-head">
+        <h2 id="heading-vereinspartner" class="section-title">Vereinspartner</h2>
+        <p class="section-subtitle">
+          Unsere Vereinspartner unterstützen die BG BiBA als Ganzes – über alle Altersklassen, Hallen und Aktivitäten hinweg.
+        </p>
+      </div>
+
+      {{- if gt (len $clubPartners) 0 -}}
+        <div class="partner-cards-grid">
+          {{- range $clubPartners -}}
+            <article class="partner-card">
+              <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="partner-card-media" aria-label="{{ .name }} – Website in neuem Tab öffnen">
+                {{ partial "partner-logo.html" (dict "logo" .logo "name" .name "max_width" 440 "class" "partner-card-logo") }}
+              </a>
+
+              <header class="partner-card-header">
+                <div class="partner-card-badges">
+                  <span class="badge badge-primary">Vereinspartner</span>
+                  {{- if .teampartner -}}
+                    <span class="badge badge-partner-team">Teampartner</span>
+                  {{- end -}}
+                </div>
+                <h3 class="partner-card-title">
+                  <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
+                </h3>
+              </header>
+
+              <div class="partner-card-body">
+                {{- with .description -}}
+                  <p>{{ . }}</p>
+                {{- end -}}
+                {{- with .tagline -}}
+                  <p class="partner-card-tagline">{{ . }}</p>
+                {{- end -}}
+              </div>
+
+              <footer class="partner-card-footer">
+                <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                  Website besuchen<span class="visually-hidden"> ({{ .name }})</span> <span aria-hidden="true">↗</span>
+                </a>
+              </footer>
+            </article>
+          {{- end -}}
+        </div>
+      {{- end -}}
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- 2. Teampartner -->
+    <section id="teampartner" class="partner-section" aria-labelledby="heading-teampartner">
+      <div class="partner-section-head">
+        <h2 id="heading-teampartner" class="section-title">Teampartner</h2>
+        <p class="section-subtitle">
+          Unsere Teampartner unterstützen einzelne Mannschaften der BG BiBA gezielt – beispielsweise durch das Sponsoring von Trikotsätzen.
+        </p>
+      </div>
+
+      {{- if gt (len $teamPartners) 0 -}}
+        <div class="partner-cards-grid partner-cards-grid-two">
+          {{- range $teamPartners -}}
+            <article class="partner-card">
+              <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="partner-card-media" aria-label="{{ .name }} – Website in neuem Tab öffnen">
+                {{ partial "partner-logo.html" (dict "logo" .logo "name" .name "max_width" 440 "class" "partner-card-logo") }}
+              </a>
+
+              <header class="partner-card-header">
+                <div class="partner-card-badges">
+                  <span class="badge badge-partner-team">Teampartner Jugend</span>
+                </div>
+                <h3 class="partner-card-title">
+                  <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
+                </h3>
+              </header>
+
+              <div class="partner-card-body">
+                {{- with .description -}}
+                  <p>{{ . }}</p>
+                {{- end -}}
+
+                {{- if .teams -}}
+                  <div class="partner-teams-block">
+                    <span class="partner-teams-label">Unterstützte Teams:</span>
+                    <ul class="partner-teams-list" aria-label="Unterstützte Teams von {{ .short_name | default .name }}">
+                      {{- range .teams -}}
+                        {{- $slug := . -}}
+                        {{- $label := index $teamLabels $slug | default $slug -}}
+                        {{- $teamPage := site.GetPage (printf "/teams/%s" $slug) -}}
+                        <li>
+                          {{- if $teamPage -}}
+                            <a href="{{ $teamPage.RelPermalink }}" class="partner-team-pill">{{ $label }}</a>
+                          {{- else -}}
+                            <span class="partner-team-pill">{{ $label }}</span>
+                          {{- end -}}
+                        </li>
+                      {{- end -}}
+                    </ul>
+                  </div>
+                {{- end -}}
+              </div>
+
+              <footer class="partner-card-footer">
+                <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                  Website besuchen<span class="visually-hidden"> ({{ .name }})</span> <span aria-hidden="true">↗</span>
+                </a>
+              </footer>
+            </article>
+          {{- end -}}
+        </div>
+      {{- end -}}
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- 3. Projektförderer -->
+    <section id="projektfoerderer" class="partner-section" aria-labelledby="heading-projektfoerderer">
+      <div class="partner-section-head">
+        <div class="page-eyebrow">Engagement &amp; Austausch</div>
+        <h2 id="heading-projektfoerderer" class="section-title">Projektförderer</h2>
+        <p class="section-subtitle">
+          Die BG BiBA widmet sich immer wieder besonderen Projekten, die zum Beispiel der Jugend- und Engagementförderung dienen – darunter der internationale Jugendaustausch mit der Achimer Partnerstadt Cēsis (Lettland) oder die Engagementförderung im Schiedsrichter- und Jugendbereich. Unser herzlichster Dank gilt allen, die uns bei den nachfolgenden Projekten unterstützt und gefördert haben:
+        </p>
+      </div>
+
+      {{- if gt (len $projects) 0 -}}
+        <div class="projects-grid">
+          {{- range $projects -}}
+            <article class="project-card">
+              <header class="project-card-header">
+                {{- with .category -}}
+                  <span class="badge badge-primary">{{ . }}</span>
+                {{- end -}}
+                <h3 class="project-card-title">{{ .title }}</h3>
+              </header>
+
+              <p class="project-card-desc">{{ .description }}</p>
+
+              {{- if .funders -}}
+                <div class="project-funders">
+                  <span class="project-funders-label">Gefördert durch:</span>
+                  <div class="project-funders-grid">
+                    {{- range .funders -}}
+                      {{- $funder := index $funders . -}}
+                      {{- if $funder -}}
+                        <a href="{{ $funder.url }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="funder-logo-link"
+                           title="{{ $funder.name }} – Website in neuem Tab öffnen"
+                           aria-label="{{ $funder.name }} – Website in neuem Tab öffnen">
+                          {{ partial "partner-logo.html" (dict "logo" $funder.logo "name" $funder.name "max_width" 320 "class" "funder-logo-img") }}
+                        </a>
+                      {{- end -}}
+                    {{- end -}}
+                  </div>
+                </div>
+              {{- end -}}
+            </article>
+          {{- end -}}
+        </div>
+      {{- end -}}
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- 4. Partner werden -->
+    <section id="partner-werden" class="partner-section partner-become-section" aria-labelledby="heading-partner-werden">
+      <div class="partner-become-intro">
+        <div class="page-eyebrow">Gemeinsam stark</div>
+        <h2 id="heading-partner-werden" class="section-title">Partner der BG BiBA werden</h2>
+
+        <div class="partner-values-grid">
+          <div class="partner-value-box">
+            <h3>Die BG BiBA steht für …</h3>
+            <p>
+              … Leidenschaft und Gemeinschaftssinn. Auf der Basis von Werten wie <strong>Respekt, Fairness, Freude und Wertschätzung</strong> bieten wir Entfaltungsmöglichkeiten für unsere Sportlerinnen, Sportler und unsere Ehrenamtlichen. Wir sind eine aktive Gemeinschaft, die einen positiven Teil zur Gesellschaft beitragen möchte.
+            </p>
+          </div>
+
+          <div class="partner-value-box">
+            <h3>Werde Teil unserer Gemeinschaft</h3>
+            <p>
+              Wir präsentieren die Unternehmen und Marken unserer Vereins- und Teampartner in einem Umfeld, das durch die Sportart Basketball geprägt ist. <strong>Dynamik, Fitness, Ballgefühl, Spielintelligenz</strong> sowie körperliche und geistige Beweglichkeit zählen oft mehr als reine Kraft. Entsprechend stehen Basketball und die BG BiBA für Kompetenz, Leistungsfähigkeit, Ehrgeiz, sportliche und soziale Jugendförderung sowie bürgerliches Engagement.
+            </p>
+          </div>
+        </div>
+
+        <div class="partner-options-grid">
+          <article class="partner-option-card">
+            <h4>Vereinspartner</h4>
+            <p>Langfristige Unterstützung des gesamten Vereins – mit sichtbarer Präsenz auf unserer Startseite, der Partnerseite und rund um unseren Spielbetrieb.</p>
+          </article>
+          <article class="partner-option-card">
+            <h4>Teampartner</h4>
+            <p>Gezielte Förderung einzelner Jugend- oder Seniorenteams, zum Beispiel durch Trikotsätze – inklusive direkter Vorstellung auf den jeweiligen Teamseiten.</p>
+          </article>
+          <article class="partner-option-card">
+            <h4>Projektförderung &amp; Förderverein</h4>
+            <p>Unterstützung besonderer Vereinsprojekte wie Jugendbegegnungen oder Camps – oder als Mitglied über unseren <a href="{{ "foerderverein/" | relURL }}">Förderverein</a>.</p>
+          </article>
+        </div>
+
+        <div class="partner-cta-callout">
+          <h3>Passen wir zusammen?</h3>
+          <p>
+            Dann können wir doch gemeinsam ein Stück des Weges gehen – egal ob auf klassischen Sponsoringpfaden oder auf kreativen Nebenwegen. Schreib uns gerne unverbindlich über das Formular oder direkt per Email an <a href="mailto:{{ $contactEmail }}"><strong>{{ $contactEmail }}</strong></a>.
+          </p>
+        </div>
+      </div>
+
+      {{ partial "contact-form.html" (dict
+        "recipient" $contactEmail
+        "subject" "Anfrage Sponsoring / Partnerschaft – BG BiBA"
+        "heading" "Unverbindliche Partner-Anfrage senden"
+        "hint" "Erzähl uns gerne kurz, ob du dich für eine Vereinspartnerschaft, ein Teampartner-Sponsoring (z. B. Trikotsatz), Projektförderung oder eine individuelle Idee interessierst."
+        "show_company" true
+        "form_id" "partner-werden-form"
+      ) }}
+    </section>
+  </article>
+</div>
+{{ end }}

@@ -1,0 +1,66 @@
+{{- /* Teampartner-Bereich für einzelne Teamseiten (z. B. Trikotsponsoring) */ -}}
+{{- $teamSlug := .Slug | default "" -}}
+{{- if and (not $teamSlug) .File -}}
+  {{- $teamSlug = .File.ContentBaseName -}}
+{{- end -}}
+
+{{- $allPartners := site.Data.partners.partners | default slice -}}
+{{- $teamPartners := slice -}}
+{{- range $allPartners -}}
+  {{- $matchesTeam := false -}}
+  {{- if and .teampartner .teams (in .teams $teamSlug) -}}
+    {{- $matchesTeam = true -}}
+  {{- end -}}
+  {{- if and (not $matchesTeam) $.Params.partners (in $.Params.partners .id) -}}
+    {{- $matchesTeam = true -}}
+  {{- end -}}
+  {{- if $matchesTeam -}}
+    {{- $teamPartners = $teamPartners | append . -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if gt (len $teamPartners) 0 -}}
+<hr class="section-divider">
+<section class="team-partners-section" aria-labelledby="team-partners-heading">
+  <div class="team-partners-header">
+    <div>
+      <div class="page-eyebrow">Teampartner</div>
+      <h2 id="team-partners-heading" class="team-partners-title">Unterstützt durch unsere Teampartner</h2>
+      <p class="text-muted team-partners-lead">
+        Herzlichen Dank an unsere Teampartner, die unsere {{ .Title }} unter anderem durch Trikotsponsoring unterstützen.
+      </p>
+    </div>
+    <a href="{{ "partner/#partner-werden" | relURL }}" class="btn btn-outline btn-sm">Teampartner werden &rarr;</a>
+  </div>
+
+  <div class="team-partners-grid">
+    {{- range $teamPartners -}}
+      <article class="team-partner-card">
+        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="team-partner-logo-link" aria-label="{{ .name }} – Website in neuem Tab öffnen">
+          {{ partial "partner-logo.html" (dict "logo" .logo "name" .name "max_width" 360 "class" "team-partner-logo-img") }}
+        </a>
+        <div class="team-partner-info">
+          <h3 class="team-partner-name">
+            <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
+          </h3>
+          {{- with .description -}}
+            <p class="team-partner-desc">{{ . }}</p>
+          {{- end -}}
+          <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="team-partner-url">
+            Website besuchen <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+    {{- end -}}
+  </div>
+</section>
+{{- else -}}
+<hr class="section-divider">
+<aside class="team-partner-cta-banner" aria-label="Teampartner werden">
+  <div class="team-partner-cta-text">
+    <strong>Teampartner für unsere {{ .Title }} werden?</strong>
+    <span>Ob Trikotsatz oder gezielte Unterstützung – wir freuen uns über lokale Partner an unserer Seite.</span>
+  </div>
+  <a href="{{ "partner/#partner-werden" | relURL }}" class="btn btn-outline btn-sm">Mehr erfahren &rarr;</a>
+</aside>
+{{- end -}}

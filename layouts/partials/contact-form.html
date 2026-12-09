@@ -2,7 +2,8 @@
 {{- $defaultSubject := .subject | default "Anfrage über die BG BiBA Website" -}}
 {{- $heading := .heading | default "Schreib uns eine Nachricht" -}}
 {{- $hint := .hint | default "Zum Beispiel Fragen zum Verein, Probetraining oder Spielbetrieb." -}}
-{{- $formId := printf "contact-form-%s" ($recipient | urlize) -}}
+{{- $showCompany := .show_company | default false -}}
+{{- $formId := .form_id | default (printf "contact-form-%s" ($recipient | urlize)) -}}
 
 <div class="contact-card">
   <div class="contact-card-header">
@@ -56,6 +57,20 @@
           <span id="{{ $formId }}-email-error" class="field-error" aria-live="polite"></span>
         </div>
       </div>
+
+      {{- if $showCompany }}
+      <div class="form-group">
+        <label for="{{ $formId }}-company" class="form-label">Firma / Organisation <span class="text-muted">(optional)</span></label>
+        <input
+          type="text"
+          id="{{ $formId }}-company"
+          name="company"
+          class="form-control"
+          autocomplete="organization"
+          enterkeyhint="next"
+        >
+      </div>
+      {{- end }}
 
       <div class="form-group">
         <label for="{{ $formId }}-subject" class="form-label">Betreff <span class="required-marker" aria-hidden="true">*</span></label>
@@ -153,6 +168,8 @@
     const recipient = form.dataset.recipient;
     const name = form.elements['name'].value.trim();
     const email = form.elements['email'].value.trim();
+    const companyField = form.elements['company'];
+    const company = companyField ? companyField.value.trim() : '';
     const subject = form.elements['subject'].value.trim();
     const message = form.elements['message'].value.trim();
 
@@ -160,9 +177,12 @@
       message,
       '',
       '---',
-      'Name: ' + name,
-      'Antwort an: ' + email
+      'Name: ' + name
     ];
+    if (company) {
+      bodyLines.push('Firma / Organisation: ' + company);
+    }
+    bodyLines.push('Antwort an: ' + email);
 
     const mailtoUrl = 'mailto:' + encodeURIComponent(recipient) +
       '?subject=' + encodeURIComponent(subject) +

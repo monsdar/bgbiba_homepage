@@ -1,0 +1,32 @@
+{{- /* Optimiertes Partner-/Förderer-Logo via Hugo Pipes (WebP + Fallback) */ -}}
+{{- $logoPath := strings.TrimPrefix "/" (.logo | default "") -}}
+{{- $name := .name | default "Partner" -}}
+{{- $maxWidth := .max_width | default 440 -}}
+{{- $imgClass := .class | default "partner-logo-img" -}}
+{{- $res := "" -}}
+{{- if $logoPath -}}
+  {{- $res = resources.Get $logoPath -}}
+{{- end -}}
+
+{{- if $res -}}
+  {{- $webp := $res -}}
+  {{- $fallback := $res -}}
+  {{- if gt $res.Width $maxWidth -}}
+    {{- $webp = $res.Resize (printf "%dx webp q85" $maxWidth) -}}
+    {{- $fallback = $res.Resize (printf "%dx q90" $maxWidth) -}}
+  {{- else -}}
+    {{- $webp = $res.Resize (printf "%dx webp q85" $res.Width) -}}
+  {{- end -}}
+  <picture class="partner-logo-picture">
+    <source srcset="{{ $webp.RelPermalink }}" type="image/webp">
+    <img src="{{ $fallback.RelPermalink }}"
+         alt="{{ $name }} Logo"
+         width="{{ $fallback.Width }}"
+         height="{{ $fallback.Height }}"
+         class="{{ $imgClass }}"
+         loading="lazy"
+         decoding="async">
+  </picture>
+{{- else -}}
+  <span class="partner-logo-fallback">{{ $name }}</span>
+{{- end -}}

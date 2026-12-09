@@ -1,0 +1,139 @@
+# =============================================================================
+# Partner, Sponsoren & Projektförderer der BG BiBA
+# =============================================================================
+# Zentrale Datenquelle für:
+# - Vereinspartner-Band auf der Startseite
+# - Teampartner-Bereich auf den einzelnen Teamseiten
+# - Übersichtsseite /partner/ (inkl. Projektförderer)
+#
+# Logos liegen unter assets/images/partners/ und werden automatisch via Hugo
+# Pipes (WebP + Fallback) optimiert.
+# =============================================================================
+
+[[partners]]
+  id = "bmk"
+  name = "BMK Office Service GmbH & Co. KG"
+  short_name = "BMK"
+  url = "https://www.bmk-online.de/"
+  logo = "images/partners/bmk.jpg"
+  tagline = "Alles aus einer Hand – Alles von BMK"
+  description = "Ihr Bürovollsortimenter im Herzen Niedersachsens und dem Großraum Bremen."
+  vereinspartner = true
+  teampartner = true
+  support_note = "Vereinspartner & Trikot-Sponsor unserer Jugendteams"
+  teams = ["wu12", "mu12", "wu14", "mu14", "wu16", "mu16", "wu18", "mu18"]
+
+[[partners]]
+  id = "canon"
+  name = "Canon Deutschland GmbH"
+  short_name = "Canon"
+  url = "https://www.canon.de/"
+  logo = "images/partners/canon.jpg"
+  tagline = "Optische Produkte & Technologie"
+  description = "Canon ist ein weltweit führender japanischer Technologiekonzern für hochwertige optische Produkte."
+  vereinspartner = true
+  teampartner = true
+  support_note = "Vereinspartner & Trikot-Sponsor unserer Jugendteams"
+  teams = ["wu12", "mu12", "wu14", "mu14", "wu16", "mu16", "wu18", "mu18"]
+
+[[partners]]
+  id = "gesundheitszentrum-oyten"
+  name = "Gesundheitszentrum Oyten"
+  short_name = "Gesundheitszentrum Oyten"
+  url = "https://www.gesundheitszentrum-oyten.de/"
+  logo = "images/partners/gesundheitszentrum-oyten.jpg"
+  tagline = "Zentrum für Psychosomatische Therapie"
+  description = "Umfassende Behandlung psychosomatischer Krankheitsbilder mit einem methodenübergreifenden, ganzheitlichen Ansatz für psychische Gesundheit in Oyten."
+  vereinspartner = true
+  teampartner = false
+  support_note = "Vereinspartner der BG BiBA"
+  teams = []
+
+# =============================================================================
+# Institutionen & Fördergeber für Vereinsprojekte
+# =============================================================================
+
+[funders.lsb]
+  name = "LandesSportBund Niedersachsen e.V."
+  url = "https://www.lsb-niedersachsen.de/"
+  logo = "images/partners/lsb-niedersachsen.jpg"
+
+[funders.vereinshelden]
+  name = "Vereinshelden"
+  url = "https://vereinshelden.org/"
+  logo = "images/partners/vereinshelden.jpg"
+
+[funders.sportjugend]
+  name = "Sportjugend Niedersachsen"
+  url = "https://www.sportjugend-nds.de/"
+  logo = "images/partners/sportjugend-niedersachsen.jpg"
+
+[funders.dbb]
+  name = "Deutscher Basketball Bund (DBB)"
+  url = "https://www.basketball-bund.de/"
+  logo = "images/partners/dbb.jpg"
+
+[funders.erasmus]
+  name = "EU Erasmus+"
+  url = "https://www.erasmusplus.de/"
+  logo = "images/partners/eu-erasmus.jpg"
+
+[funders.lk_verden]
+  name = "Landkreis Verden"
+  url = "https://www.landkreis-verden.de/"
+  logo = "images/partners/lk-verden.jpg"
+
+[funders.stadt_achim]
+  name = "Stadt Achim"
+  url = "https://www.achim.de/"
+  logo = "images/partners/stadt-achim.jpg"
+
+[funders.nbv]
+  name = "Niedersächsischer Basketballverband (NBV)"
+  url = "https://www.nbv-basketball.de/"
+  logo = "images/partners/nbv.jpg"
+
+[funders.achim_cesis]
+  name = "Förderverein Städtepartnerschaft Achim–Cēsis e.V."
+  url = "https://www.achim.de/info/poi/foerderverein-staedtepartnerschaft-achim-cesis-e-v--902000964-20601.html"
+  logo = "images/partners/foerderverein-achim-cesis.jpg"
+
+# =============================================================================
+# Geförderte Vereinsprojekte
+# =============================================================================
+
+[[projects]]
+  title = "Internationale Jugendbegegnung in Achim"
+  category = "Jugendaustausch"
+  description = "Internationale Jugendbegegnung in Achim mit ca. 50 Teilnehmerinnen und Teilnehmern zwischen den Basketballer:innen der Sportschule Cēsis (Lettland) und der BG BiBA."
+  funders = ["erasmus", "lk_verden", "stadt_achim", "nbv", "dbb"]
+
+[[projects]]
+  title = "Internationale Jugendbegegnung in Cēsis (Lettland)"
+  category = "Jugendaustausch"
+  description = "Internationale Jugendbegegnung in Cēsis (Lettland) mit ca. 50 Teilnehmerinnen und Teilnehmern zwischen den Basketballer:innen der Sportschule Cēsis und der BG BiBA."
+  funders = ["achim_cesis", "lk_verden", "stadt_achim"]
+
+[[projects]]
+  title = "Digitales VereinsHEIM & Homepage"
+  category = "Vereinsentwicklung"
+  description = "Projekt zur Erstellung eines digitalen VereinsHEIM bzw. einer HOMEpage, über die eine engere Verzahnung aller Informations- und Kommunikationsmittel sowie Themen wie Engagementförderung und Wissensmanagement stärker in den Fokus gerückt werden."
+  funders = ["lsb", "vereinshelden"]
+
+[[projects]]
+  title = "Teamentwicklung im Schiedsrichterbereich"
+  category = "Engagementförderung"
+  description = "Projekt zur Teamentwicklung, um gezielt die Entfaltung von Engagement- und Leistungspotentialen im Schiedsrichterbereich zu ermöglichen."
+  funders = ["lsb", "vereinshelden"]
+
+[[projects]]
+  title = "„Startklar in die Zukunft“"
+  category = "Jugendförderung"
+  description = "Das Aktionsprogramm des Landes Niedersachsen zur Bewältigung der Auswirkungen der Corona-Pandemie bei Kindern und Jugendlichen."
+  funders = ["lsb", "sportjugend"]
+
+[[projects]]
+  title = "DBB-Aktionsprogramm für junge Menschen"
+  category = "Jugendförderung"
+  description = "Aktionsprogramm des Deutschen Basketball Bundes als Reaktion auf die coronabedingten Einschränkungen, unter denen junge Menschen gelitten haben."
+  funders = ["dbb"]

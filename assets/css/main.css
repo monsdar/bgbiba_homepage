@@ -427,14 +427,14 @@
   .nav {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: clamp(0.9rem, 1.8vw, 1.5rem);
   }
 
   .nav-list {
     display: flex;
     list-style: none;
     align-items: center;
-    gap: 1.25rem;
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
   }
 
   .nav-link {
@@ -444,6 +444,7 @@
     padding: 0.5rem 0.25rem;
     position: relative;
     text-decoration: none;
+    white-space: nowrap;
     transition: color 0.2s ease;
   }
 
@@ -2419,7 +2420,686 @@
     font-weight: 500;
   }
 
+  /* ==========================================================================
+     Partners, Sponsors & Project Funders
+     ========================================================================== */
+
+  .section-partners {
+    padding-block: 3rem;
+  }
+
+  .section-header-compact {
+    margin-bottom: 1.75rem;
+  }
+
+  /* Homepage Vereinspartner Band */
+  .partners-band-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 1.25rem;
+  }
+
+  .partner-tile-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    border-radius: var(--border-radius);
+  }
+
+  .partner-tile-link:hover {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .partner-tile-link:focus-visible {
+    outline: 3px solid var(--biba-blue);
+    outline-offset: 3px;
+  }
+
+  .partner-tile {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--biba-white);
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--biba-blue);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .partner-tile-link:hover .partner-tile,
+  .partner-tile-link:focus-visible .partner-tile {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--biba-red);
+  }
+
+  .partner-tile-media {
+    display: grid;
+    place-items: center;
+    padding: 1.35rem 1.75rem;
+    min-block-size: 132px;
+    background: var(--biba-white);
+    flex: 1;
+  }
+
+  .partner-logo-picture {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .partner-tile-img {
+    max-block-size: 82px;
+    max-inline-size: 100%;
+    inline-size: auto;
+    block-size: auto;
+    object-fit: contain;
+  }
+
+  .partner-logo-fallback {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--biba-blue);
+    text-align: center;
+  }
+
+  .partner-tile-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    background: var(--biba-bg-bright);
+    border-top: 1px solid var(--border-color);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--biba-black);
+  }
+
+  .partner-tile-ext {
+    color: var(--biba-blue);
+    font-size: 0.9rem;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  .partner-tile-link:hover .partner-tile-ext,
+  .partner-tile-link:focus-visible .partner-tile-ext {
+    color: var(--biba-red);
+    transform: translate(2px, -2px);
+  }
+
+  /* Partner Page Navigation & Sections */
+  .partner-jump-nav {
+    display: flex;
+    flex-wrap: wrap;
+    flex-wrap: balance;
+    gap: 0.6rem;
+    margin-block-start: 1.25rem;
+  }
+
+  .partner-jump-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    background: var(--biba-white);
+    border: 1.5px solid var(--border-color);
+    color: var(--biba-black);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .partner-jump-link:hover,
+  .partner-jump-link:focus-visible {
+    border-color: var(--biba-blue);
+    color: var(--biba-blue);
+    background: var(--color-primary-soft);
+    text-decoration: none;
+  }
+
+  .partner-jump-link-cta {
+    background: var(--biba-red);
+    border-color: var(--biba-red);
+    color: var(--biba-white);
+  }
+
+  .partner-jump-link-cta:hover,
+  .partner-jump-link-cta:focus-visible {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+    color: var(--biba-white);
+  }
+
+  .partner-section {
+    scroll-margin-top: 6rem;
+  }
+
+  .partner-section-head {
+    margin-block-end: 1.75rem;
+    max-inline-size: 78ch;
+  }
+
+  .badge-partner-team {
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent-hover);
+    border: 1px solid rgba(226, 50, 42, 0.28);
+  }
+
+  /* Partner Cards Grid with CSS Subgrid Alignment */
+  .partner-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1.5rem;
+  }
+
+  .partner-cards-grid-two {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  }
+
+  .partner-card {
+    background: var(--biba-white);
+    border: 1px solid var(--border-color);
+    border-top: 4px solid var(--biba-blue);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    grid-row: span 4;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: subgrid;
+    gap: 0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .partner-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--biba-red);
+  }
+
+  .partner-card-media {
+    display: grid;
+    place-items: center;
+    padding: 1.75rem 2rem;
+    min-block-size: 160px;
+    background: var(--biba-white);
+    border-bottom: 1px solid var(--border-color);
+    text-decoration: none;
+  }
+
+  .partner-card-media:focus-visible {
+    outline: 3px solid var(--biba-blue);
+    outline-offset: -3px;
+  }
+
+  .partner-card-logo {
+    max-block-size: 96px;
+    max-inline-size: 100%;
+    inline-size: auto;
+    block-size: auto;
+    object-fit: contain;
+  }
+
+  .partner-card-header {
+    padding: 1.25rem 1.5rem 0.5rem;
+  }
+
+  .partner-card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-block-end: 0.65rem;
+  }
+
+  .partner-card-title {
+    font-size: 1.2rem;
+    margin-block-end: 0;
+    color: var(--biba-black);
+  }
+
+  .partner-card-title a {
+    color: var(--biba-black);
+    text-decoration: none;
+  }
+
+  .partner-card-title a:hover,
+  .partner-card-title a:focus-visible {
+    color: var(--biba-blue);
+    text-decoration: underline;
+  }
+
+  .partner-card-body {
+    padding: 0.35rem 1.5rem 1.25rem;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .partner-card-body p:last-child {
+    margin-block-end: 0;
+  }
+
+  .partner-card-tagline {
+    font-weight: 600;
+    color: var(--biba-blue);
+    margin-block-start: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .partner-teams-block {
+    margin-block-start: 1rem;
+    padding-block-start: 0.85rem;
+    border-top: 1px dashed var(--border-color);
+  }
+
+  .partner-teams-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+    margin-block-end: 0.55rem;
+  }
+
+  .partner-teams-list {
+    display: flex;
+    flex-wrap: wrap;
+    flex-wrap: balance;
+    list-style: none;
+    gap: 0.4rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  .partner-team-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: var(--biba-bg-bright);
+    border: 1px solid var(--border-color);
+    color: var(--biba-blue);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  a.partner-team-pill:hover,
+  a.partner-team-pill:focus-visible {
+    background: var(--biba-blue);
+    border-color: var(--biba-blue);
+    color: var(--biba-white);
+    text-decoration: none;
+  }
+
+  .partner-card-footer {
+    padding: 1rem 1.5rem 1.35rem;
+    border-top: 1px solid var(--border-color);
+    background: var(--biba-bg-bright);
+  }
+
+  /* Team Detail Page: Teampartner Section */
+  .team-partners-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-block-end: 1.5rem;
+  }
+
+  .team-partners-title {
+    margin-block-end: 0.35rem;
+  }
+
+  .team-partners-lead {
+    margin-block-end: 0;
+    max-inline-size: 65ch;
+  }
+
+  .team-partners-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 1.25rem;
+  }
+
+  .team-partner-card {
+    display: grid;
+    grid-template-columns: minmax(120px, 160px) 1fr;
+    gap: 1.25rem;
+    align-items: center;
+    background: var(--biba-white);
+    border: 1px solid var(--border-color);
+    border-inline-start: 4px solid var(--biba-blue);
+    border-radius: var(--border-radius);
+    padding: 1.15rem 1.35rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .team-partner-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-inline-start-color: var(--biba-red);
+  }
+
+  .team-partner-logo-link {
+    display: grid;
+    place-items: center;
+    background: var(--biba-white);
+    padding: 0.5rem;
+    border-radius: var(--border-radius-sm);
+  }
+
+  .team-partner-logo-img {
+    max-block-size: 72px;
+    max-inline-size: 100%;
+    inline-size: auto;
+    block-size: auto;
+    object-fit: contain;
+  }
+
+  .team-partner-info {
+    min-inline-size: 0;
+  }
+
+  .team-partner-name {
+    font-size: 1.05rem;
+    margin-block-end: 0.3rem;
+  }
+
+  .team-partner-name a {
+    color: var(--biba-black);
+    text-decoration: none;
+  }
+
+  .team-partner-name a:hover {
+    color: var(--biba-blue);
+    text-decoration: underline;
+  }
+
+  .team-partner-desc {
+    font-size: 0.88rem;
+    color: var(--color-text-muted);
+    margin-block-end: 0.5rem;
+    line-height: 1.5;
+  }
+
+  .team-partner-url {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--biba-blue);
+  }
+
+  .team-partner-cta-banner {
+    background: var(--biba-white);
+    border: 1px solid var(--border-color);
+    border-inline-start: 4px solid var(--biba-blue);
+    border-radius: var(--border-radius);
+    padding: 1rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .team-partner-cta-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    font-size: 0.95rem;
+  }
+
+  .team-partner-cta-text span {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+  }
+
+  /* Projektförderer Section */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--biba-white);
+    border: 1px solid var(--border-color);
+    border-top: 4px solid var(--biba-blue);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .project-card-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-block-end: 0.75rem;
+  }
+
+  .project-card-title {
+    font-size: 1.15rem;
+    margin-block-end: 0;
+    color: var(--biba-black);
+  }
+
+  .project-card-desc {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    flex: 1;
+    margin-block-end: 1.15rem;
+  }
+
+  .project-funders {
+    padding-block-start: 0.9rem;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .project-funders-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+    margin-block-end: 0.65rem;
+  }
+
+  .project-funders-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+  }
+
+  .funder-logo-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--biba-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    padding: 0.3rem 0.5rem;
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .funder-logo-link:hover,
+  .funder-logo-link:focus-visible {
+    border-color: var(--biba-blue);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .funder-logo-img {
+    max-block-size: 38px;
+    max-inline-size: 155px;
+    inline-size: auto;
+    block-size: auto;
+    object-fit: contain;
+  }
+
+  /* Partner werden Section */
+  .partner-values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 1.25rem;
+    margin-block: 1.5rem;
+  }
+
+  .partner-value-box {
+    background: var(--biba-white);
+    border: 1px solid var(--border-color);
+    border-inline-start: 4px solid var(--biba-blue);
+    border-radius: var(--border-radius);
+    padding: 1.35rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .partner-value-box h3 {
+    font-size: 1.15rem;
+    margin-block-end: 0.6rem;
+    color: var(--biba-blue);
+  }
+
+  .partner-value-box p {
+    margin-block-end: 0;
+    color: var(--color-text-muted);
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+
+  .partner-options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1.25rem;
+    margin-block-end: 1.5rem;
+  }
+
+  .partner-option-card {
+    background: var(--biba-white);
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--biba-red);
+    border-radius: var(--border-radius);
+    padding: 1.25rem 1.35rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .partner-option-card h4 {
+    font-size: 1.05rem;
+    margin-block-end: 0.45rem;
+    color: var(--biba-black);
+  }
+
+  .partner-option-card p {
+    margin-block-end: 0;
+    font-size: 0.93rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  .partner-cta-callout {
+    background: var(--color-primary-soft);
+    border: 1px solid rgba(65, 39, 116, 0.2);
+    border-inline-start: 4px solid var(--biba-red);
+    border-radius: var(--border-radius);
+    padding: 1.25rem 1.5rem;
+    margin-block-end: 1.75rem;
+  }
+
+  .partner-cta-callout h3 {
+    font-size: 1.15rem;
+    margin-block-end: 0.35rem;
+    color: var(--biba-black);
+  }
+
+  .partner-cta-callout p {
+    margin-block-end: 0;
+    color: var(--biba-black);
+  }
+
+  @media (max-width: 600px) {
+    .team-partner-card {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .partner-tile,
+    .partner-card,
+    .team-partner-card,
+    .funder-logo-link,
+    .partner-tile-ext {
+      transition: none;
+    }
+
+    .partner-tile-link:hover .partner-tile,
+    .partner-card:hover,
+    .team-partner-card:hover,
+    .funder-logo-link:hover,
+    .partner-tile-link:hover .partner-tile-ext {
+      transform: none;
+    }
+  }
+
   /* Responsive Breakpoints */
+  @media (max-width: 960px) {
+    .mobile-nav-toggle {
+      display: block;
+    }
+
+    .nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      inset-inline: 0;
+      background: var(--biba-white);
+      border-bottom: 2px solid var(--biba-blue);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .nav.active {
+      display: flex;
+    }
+
+    .nav-list {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+
+    .nav-link {
+      padding: 0.75rem 0.5rem;
+      border-radius: var(--border-radius-sm);
+    }
+
+    .nav-link:hover {
+      background-color: var(--biba-bg-bright);
+    }
+  }
+
   @media (max-width: 900px) {
     .hero-grid {
       grid-template-columns: 1fr;
@@ -2544,42 +3224,6 @@
     .standings-table .col-stat,
     .standings-table .col-pos {
       white-space: nowrap;
-    }
-
-    .mobile-nav-toggle {
-      display: block;
-    }
-
-    .nav {
-      display: none;
-      position: absolute;
-      top: 100%;
-      inset-inline: 0;
-      background: var(--biba-white);
-      border-bottom: 2px solid var(--biba-blue);
-      padding: 1.5rem;
-      box-shadow: var(--shadow-lg);
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    .nav.active {
-      display: flex;
-    }
-
-    .nav-list {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0.5rem;
-    }
-
-    .nav-link {
-      padding: 0.75rem 0.5rem;
-      border-radius: var(--border-radius-sm);
-    }
-
-    .nav-link:hover {
-      background-color: var(--biba-bg-bright);
     }
 
     .footer {

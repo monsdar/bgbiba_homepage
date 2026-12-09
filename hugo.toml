@@ -29,6 +29,9 @@ timeout = '60s'
     source = 'assets'
     target = 'assets'
   [[module.mounts]]
+    source = 'data'
+    target = 'data'
+  [[module.mounts]]
     source = 'slideshow'
     target = 'assets/slideshow'
   [[module.mounts]]
@@ -120,6 +123,11 @@ timeout = '60s'
   name = 'Mitglied werden'
   url = '/mitglied-werden/'
   weight = 30
+
+[[menu.main]]
+  name = 'Partner'
+  url = '/partner/'
+  weight = 35
 
 [[menu.main]]
   name = 'Förderverein'
