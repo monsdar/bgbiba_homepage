@@ -7,20 +7,7 @@ email: "mixed@bgbiba.net"
 weight: 110
 ---
 
-## Über das Team
-
-* **Altersklasse:** Erwachsene ab Jahrgang 2008
-* **Spielklasse:** Regionsliga Mixed
-
-In unserer **Mixed-Mannschaft** stehen Damen und Herren gemeinsam im regulären Ligaspielbetrieb auf dem Parkett! Das Team bietet die ideale Plattform für **Damen, die aktiv am Spielbetrieb teilnehmen wollen**, sowie für **Herren, die zusätzliche Spielzeit und Wettkampfpraxis außerhalb der ersten Herrenmannschaft suchen**.
-
----
-
-## Trainingszeiten & Infos
-
-{{< bookstack id="168" >}}
-* **Kontakt:** [mixed@bgbiba.net](mailto:mixed@bgbiba.net)
-{{< /bookstack >}}
+{{< bookstack id="168" />}}
 
 ---
 

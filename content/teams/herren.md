@@ -7,20 +7,7 @@ email: "herren@bgbiba.net"
 weight: 95
 ---
 
-## Über das Team
-
-* **Altersklasse:** Erwachsene ab Jahrgang 2008
-* **Spielklasse:** Regionsliga Süd Herren
-
-Unsere **Herrenmannschaft** tritt im regulären Ligaspielbetrieb auf **höherem sportlichen Niveau** an. Intensives Training, Teamtaktik und der leistungsorientierte Wettkampf in der Liga stehen hier im Mittelpunkt. Erfahrene Basketballer, die eine sportliche Herausforderung suchen, sind jederzeit zu einem Probetraining willkommen!
-
----
-
-## Trainingszeiten & Infos
-
-{{< bookstack id="83" >}}
-* **Kontakt:** [herren@bgbiba.net](mailto:herren@bgbiba.net)
-{{< /bookstack >}}
+{{< bookstack id="83" />}}
 
 ---
 

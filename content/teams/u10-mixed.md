@@ -8,14 +8,6 @@ weight: 10
 is_open_for_new_players: false
 ---
 
-## Über das Team
-
-* **Jahrgänge:** 2017 / 2018 (Kinder bis 10 Jahre)
-
-Unsere **U10 Mixed** bietet Mädchen und Jungen bis 10 Jahre einen spielerischen Einstieg in den Basketballsport. Mit viel Bewegung, Spaß und Teamgeist lernen die Kinder die wichtigsten Grundlagen wie Dribbeln, Passen, Fangen und Werfen. Über Miniturniere und Freundschaftsspiele werden die Kinder behutsam und ohne Leistungsdruck an den regulären Spielbetrieb herangeführt.
-
----
-
 ## Trainingszeiten & Infos
 
 {{< bookstack id="7" >}}
