@@ -14,6 +14,13 @@ timeout = '60s'
     methods = ['(?i)GET']
     urls = ['.*']
 
+# Remote-API-Cache (TeamSL, BookStack, Instagram)
+# Begrenzt die Cache-Dauer für resources.GetRemote, damit lokal regelmäßig frische Daten geladen werden
+[caches]
+  [caches.getresource]
+    dir = ':cacheDir/:project'
+    maxAge = '15m'
+
 # Ordner-Mounts: Bindet den Root-Ordner "slideshow/" dynamisch in Hugo Assets ein
 [module]
   [[module.mounts]]
