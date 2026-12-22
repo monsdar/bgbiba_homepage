@@ -77,7 +77,7 @@
 {{- $bibaDefaultLogo := false -}}
 {{- range $rawLogos -}}
   {{- $ext := lower (path.Ext .Name) -}}
-  {{- if in (slice ".svg" ".png" ".jpg" ".jpeg" ".webp") $ext -}}
+  {{- if in (slice ".svg" ".png" ".jpg" ".jpeg" ".webp" ".gif") $ext -}}
     {{- $base := path.BaseName .Name | lower -}}
     {{- $norm := $base -}}
     {{- $norm = replace $norm "ä" "ae" -}}

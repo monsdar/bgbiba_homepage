@@ -8,7 +8,7 @@ Logos are **automatically discovered** using substring matching between the logo
 
 ### How It Works
 
-1. Place logo files (SVG, PNG, JPG) in this directory
+1. Place logo files (SVG, PNG, JPG, WebP, GIF) in this directory
 2. Name them with a substring of the team name (lowercase, hyphen-separated)
 3. Logos will be automatically matched to teams (both tracked teams and opponents)
 
@@ -39,7 +39,7 @@ If needed, you can manually specify a logo filename in the TrackedTeam admin. Ma
 
 ## Format Guidelines
 
-- **Format**: SVG (preferred), PNG, JPG, or JPEG
+- **Format**: SVG (preferred), PNG, JPG, JPEG, WebP, or GIF
 - **Size**: Logos should be square or close to square aspect ratio
 - **Quality**: Use vector graphics (SVG) when possible for best scaling
 

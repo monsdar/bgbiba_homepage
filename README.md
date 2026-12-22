@@ -200,7 +200,7 @@ In den Spielplänen zeigt die Homepage neben den Vereinsnamen automatisch die pa
 ### Wie funktioniert die Zuordnung?
 **Vollautomatisch über den Dateinamen!** Du musst die Logos nirgendwo manuell zuweisen.
 
-1. Besorge dir das Vereinslogo des neuen Gegners (als `.svg`, `.png` oder `.jpg`, möglichst **quadratisch**).
+1. Besorge dir das Vereinslogo des neuen Gegners (als `.svg`, `.png`, `.jpg`, `.webp` oder `.gif`, möglichst **quadratisch**).
 2. **Benenne die Datei auf deinem Computer passend um:**
    * Nutze einen eindeutigen Teil des gegnerischen Vereinsnamens in **Kleinbuchstaben**.
    * Beispiele:
