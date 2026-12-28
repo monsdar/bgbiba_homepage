@@ -5,25 +5,21 @@ description: "Angaben gemäß § 5 TMG für die BG BiBA."
 
 ## Angaben gemäß § 5 TMG
 
-**Basketballgemeinschaft Bierden-Bassen-Achim (BG BiBA)**  
-Spielgemeinschaft der Vereine:
-* TSV Bierden von 1928 e.V.
-* TSV Bassen e.V.
-* TSV Achim 1860 e.V.
-
-**Vertreten durch:**  
-Die Vorstände der beteiligten Stammvereine.  
-Email: [info@bgbiba.net](mailto:info@bgbiba.net)  
-Website: [www.bgbiba.de](https://bgbiba.de)
+Jörg Grüneberg
+Am Berg 101
+28876 Oyten
 
 ---
 
-## Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV
+## Kontakt
 
-BG BiBA Redaktion  
-c/o TSV Achim 1860 e.V.  
-Am Waldstadion 1  
-28832 Achim  
+E-Mail: info@bgbiba.net
+
+## Redaktionell verantwortlich für den Inhalt nach § 55 Abs. 2 RStV
+
+Jörg Grüneberg
+Am Berg 101
+28876 Oyten
 
 ---
 
